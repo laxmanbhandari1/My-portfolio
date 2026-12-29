@@ -1,11 +1,21 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { SignatureMark } from "./ui/SignatureMark";
+import { JourneyPostcard } from "./ui/JourneyPostcard";
 
 export function Hero({ play = true, inkInTransit = false }) {
-  const root = useRef(null), collage = useRef(null), photo = useRef(null);
+  const root = useRef(null), collage = useRef(null), photo = useRef(null), londonHorizon = useRef(null);
+  const [journeyOpen,setJourneyOpen] = useState(false);
+  const [journeyVisited,setJourneyVisited] = useState(false);
+  const onJourneyOpen = useCallback(open => {
+    setJourneyOpen(open);
+    if(open)setJourneyVisited(true);
+  },[]);
+  const onJourneyProgress = useCallback(value => {
+    if(londonHorizon.current)londonHorizon.current.style.opacity=String(value);
+  },[]);
   useEffect(() => {
-    if (!play) return;
+    if (!play || journeyOpen) return;
     const hero=root.current, layers=collage.current, card=photo.current;
     const fine=matchMedia("(min-width: 851px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     let bounds=null, frame=0, x=0, y=0;
@@ -40,15 +50,20 @@ export function Hero({ play = true, inkInTransit = false }) {
       window.removeEventListener("resize",reset);fine.removeEventListener("change",reset);
       document.removeEventListener("visibilitychange",reset);
     };
-  },[play]);
+  },[play,journeyOpen]);
   return (
     <section className="editorial-hero" id="top" ref={root} data-ready={String(play)} data-ink-flight={String(inkInTransit)} aria-label="Home">
-      <div className="editorial-horizon" aria-hidden="true" />
+      <div className="editorial-horizon" aria-hidden="true">{journeyVisited && <div ref={londonHorizon} className="journey-london-horizon"/>}</div>
       <div className="editorial-layout">
         <div className="editorial-copy">
-          <h1 className="editorial-headline">
+          <h1 className="editorial-headline" aria-label="Creative Developer and Designer">
             <span className="editorial-line line-creative"><span>Creative
-              <svg className="editorial-spark" viewBox="0 0 58 55" aria-hidden="true"><circle className="editorial-spark-dot" data-hero-dot="true" cx="3.5" cy="35" r="3.5" fill="currentColor"/><path className="editorial-spark-rays" pathLength="1" d="M5 18 18 2M18 29 40 20M21 42 39 46" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round"/></svg>
+              <button type="button" className="editorial-spark editorial-spark-control"
+                aria-label="Explore my Nepal to London journey" aria-expanded={journeyOpen}
+                aria-controls="hero-journey-note" disabled={journeyOpen || inkInTransit} title="Explore my journey"
+                onClick={()=>photo.current?.click()}>
+                <svg viewBox="0 0 58 55" aria-hidden="true"><circle className="editorial-spark-dot" data-hero-dot="true" cx="3.5" cy="35" r="3.5" fill="currentColor"/><path className="editorial-spark-rays" pathLength="1" d="M5 18 18 2M18 29 40 20M21 42 39 46" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round"/></svg>
+              </button>
             </span></span>
             <span className="editorial-line line-developer"><span>Developer &amp;</span></span>
             <span className="editorial-line line-designer"><span>Designer</span></span>
@@ -68,10 +83,7 @@ export function Hero({ play = true, inkInTransit = false }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/editorial/portrait.webp" alt="Laxman Bhandari, wearing a maroon embroidered kurta, with arms crossed" width="767" height="1368" fetchPriority="high" decoding="async" draggable="false"/>
           </picture>
-          <figure className="editorial-polaroid" ref={photo} aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/editorial/himalaya-small.webp" alt="" width="600" height="400" decoding="async" draggable="false"/>
-          </figure>
+          <JourneyPostcard triggerRef={photo} onOpenChange={onJourneyOpen} onProgress={onJourneyProgress} />
         </div>
       </div>
     </section>

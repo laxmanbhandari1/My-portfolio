@@ -1,0 +1,34 @@
+THE INK ATLAS — LAXMAN BHANDARI PORTFOLIO
+Cumulative editorial hero and glass footer update.
+
+WHAT IS NEW
+After the handwritten introduction fades, the editorial hero becomes interactive.
+Click the mountain Polaroid labelled My journey, or the red ink accent beside Creative.
+An unfolding paper postcard lets you drag a burgundy ink dot from Nepal to London.
+The scene in the photo and the horizon behind the portrait blend as you drag.
+You can also click the route, use the Nepal/London endpoint buttons, or tab to
+the range input and use the arrow keys. Fold back or press Escape to close.
+The selected horizon remains after folding. Open the card again to change it.
+The previous classic handwritten intro, responsive hero, and glass footer with
+the visible landscape base are included. The rest of the website is unchanged.
+
+INSTALL (your existing Next.js project, Windows)
+1. Stop the running dev server with Ctrl+C.
+2. Extract this ZIP. Copy the src and public folders INTO your existing
+   D:\portfolio\laxman-portfolio folder. Merge folders and replace matching files.
+   Do not delete the rest of your project.
+3. In VS Code's terminal opened at the project, run:
+   npm.cmd run dev
+4. Open http://localhost:3000. Try the postcard after the signature finishes.
+
+To check a production build:
+   npm.cmd run build
+   npm.cmd start
+
+No new dependencies. Your existing Formspree configuration is not included or
+overwritten. No entire site replacement, .env files, node_modules, or credentials.
+
+Verification: Next.js production build passed, home returned HTTP 200 with
+expected hero/footer/contact/blog markup, London asset returned HTTP 200,
+and the SVG ink dot matched the cubic path at 101 positions.
+Interactive visual testing on actual desktop and phone browsers was not performed.
