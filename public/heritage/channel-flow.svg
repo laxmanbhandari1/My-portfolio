@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 214" width="488" height="214"><defs><pattern id="nl-flow-texture" patternUnits="userSpaceOnUse" width="83" height="50" patternTransform="rotate(24)">
+<path d="M-18 8Q13 3 35 8T82 8 M-10 22Q23 18 54 22T103 21 M-24 37Q0 31 33 37T93 35 M-9 49Q17 46 30 49T84 49" fill="none" stroke="#f5ffff" stroke-width="1.1" opacity=".64" />
+<path d="M-15 14Q22 10 55 14T99 14 M-13 30Q20 26 46 30T88 30" fill="none" stroke="#497c97" stroke-width="1.5" opacity=".34" />
+</pattern>
+</defs><rect x="0" y="0" width="488" height="214" fill="url(#nl-flow-texture)" /></svg>

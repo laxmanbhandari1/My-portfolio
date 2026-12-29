@@ -1,0 +1,47 @@
+LAXMAN BHANDARI — EDITORIAL HERO + CLEAR GLASS FOOTER UPDATE
+========================================================
+
+This patch is for the current Next.js portfolio (after the performance and
+contact-email updates). It changes the hero, primary navigation, handwritten
+intro and footer bottom strip only. It does not replace the About, Work,
+Skills, Blog, Contact, chatbot, API module or your configured .env.local file.
+
+INSTALL
+1. Stop the Next.js server in VS Code (Ctrl+C).
+2. Back up your project folder.
+3. Extract this ZIP. Copy BOTH src and public into the project root
+   D:\portfolio\laxman-portfolio (next to package.json).
+   Merge folders and select "Replace files in the destination".
+   Do not delete your existing src or public folders.
+4. Run for development:
+   npm.cmd run dev
+   Or for the fastest real production preview:
+   npm.cmd run build
+   npm.cmd start
+5. Open http://localhost:3000. Ctrl+F5 refreshes cached changes.
+
+DESIGN
+- Real HTML headline and links, not text embedded in a screenshot.
+- White background, restrained pale Himalayan horizon, burgundy collage,
+  cream paper highlight behind Designer, and your supplied portrait.
+- View My Work is a real button-style link to the #work section. No arrow.
+- Desktop header: Laxman Bhandari, Home, About, Work, Skills, Blog, Contact.
+- Mobile menu opens/closes, and mobile uses the same composition stacked.
+- Shared hand-drawn SVG signature in the intro and hero. Stroke sequence and
+  final burgundy ink dot transfer into the hero accent. The hero's paper,
+  portrait, text, tape and polaroid assemble in a staggered one-time sequence.
+- The pointer can gently move the collage and polaroid on desktop; motion
+  stops on pointer exit and when the page is hidden. No permanent RAF loop.
+- Reduced-motion preference and Skip intro / Escape respected.
+- Optimized WebP photo layers, self-hosted small Bodoni Moda font subsets
+  (license included), no new libraries.
+- The footer artwork is raised according to the actual height of the bottom
+  bar, leaving only a small edge beneath the translucent glass-style strip.
+  The bar uses a see-through gradient and hairline, NOT a costly live blur.
+  River, London Eye and Big Ben clock motion remain unchanged.
+
+No changes to existing Formspree settings or contact delivery.
+The generated mockup is the visual direction; the working page is responsive
+and not a static picture. The production build, HTTP assets and clock tests
+have been checked. Full interactive browser/device testing, including exact
+dot flight alignment, is still recommended.

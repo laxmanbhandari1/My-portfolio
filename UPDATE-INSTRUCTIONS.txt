@@ -1,0 +1,8 @@
+Quick update for the previous updated Laxman portfolio.
+1. Stop the development server (Ctrl+C).
+2. Extract this ZIP. Copy its src folder (and optionally tests and README.md)
+   into D:\portfolio\laxman-portfolio, agreeing to replace files.
+3. The previous weather engine and weather smoke test are no longer used.
+   Optionally delete src/lib/heritageWeather.js and tests/heritage-weather-smoke.cjs.
+4. Run npm.cmd run dev. No new packages are needed.
+5. Refresh localhost:3000. Click anywhere once to enable browser sound.

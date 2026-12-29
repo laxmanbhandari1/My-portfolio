@@ -1,0 +1,46 @@
+LAXMAN BHANDARI — PERFORMANCE UPDATE
+====================================
+
+This update is for the refined Next.js portfolio. It does not replace your pages,
+text, forms, projects, signature, chat widget, audio helpers or data files.
+
+WINDOWS INSTALL
+1. Stop the running dev server with Ctrl+C in VS Code.
+2. Back up your existing project.
+3. Extract this ZIP. Copy BOTH src and public from the extracted ZIP into
+   D:\portfolio\laxman-portfolio (the folder with package.json).
+   Confirm "Replace the files in the destination" for the existing files.
+   Merge folders — do not delete your original src or public.
+4. In the VS Code terminal, in that project folder, run:
+     npm.cmd run build
+     npm.cmd start
+5. Open http://localhost:3000. Hard-refresh Ctrl+F5 if needed.
+   Use npm.cmd run dev only when editing code; production mode is the correct
+   way to check actual site performance. No new npm packages are required.
+
+WHAT CHANGED
+- Native scrolling; no permanent Lenis animation loop.
+- Scroll progress, cursor and horizontal project movement use event-driven motion.
+- Projects are vertically stacked on phones and for reduced-motion users.
+- Hero builds only 40 tiles on desktop or 12 on small screens, then becomes one
+  static optimized WebP background. It does not rebuild on every resize.
+- Scroll tilt and title entrance effects are short one-time transitions.
+- Orbit, marquee, hero and footer decorative motion pause when not visible.
+- Book bends using 11 strips on desktop or 7 on mobile (previously 21).
+  The page-turn sound is unchanged.
+- The same Nepal/London artwork is rendered as responsive WEBP: 39,494 bytes at
+  768px, 106,718 at 1440px, 188,634 at 2172px. Original vector source is retained
+  in your project but is no longer loaded for the live footer.
+- Tiny SVG assets preserve the London Eye, upright cabins, flowing water and
+  the clock. The wheel and water use small CSS transform animations, not large
+  SVG repaints. The London clock and hourly chime logic are retained.
+- Removed the expensive live blur behind the fixed nav and moving footer text.
+  Rain and flooding remain removed.
+
+NOTES
+- The browser can block audio until someone interacts with the site or enables
+  sound. This behavior is normal. Hidden/suspended tabs can throttle clocks.
+- Reduced-motion system settings disable decorative animations.
+- The static source art WebP is visually faithful but no longer a live vector.
+- Performance will vary with device, browser, and hardware; no measured FPS
+  guarantee. The production build and London clock unit tests were checked.

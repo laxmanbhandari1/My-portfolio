@@ -1,0 +1,35 @@
+CONTACT EMAIL SETUP — LAXMAN PORTFOLIO
+====================================
+
+This update changes only src/lib/api.js. Your contact page layout, characters,
+success card, error state and existing chatbot are unchanged.
+
+1. Create your account at https://formspree.io/ and verify the email that
+   should receive contact messages (your Gmail or hello@laxmanbhandari.com).
+2. In the Formspree dashboard, create a form named "Laxman Portfolio".
+   Choose your verified inbox as its target email, and enable notifications.
+3. Open Integration and copy the form endpoint. It will look like:
+   https://formspree.io/f/abcdefgh
+   Copy the real form ID (the part after /f/).
+4. Stop Next.js (Ctrl+C). Extract this ZIP and copy the src folder into your
+   existing project folder. Merge it and replace only src/lib/api.js.
+5. At the project root (next to package.json), create or edit .env.local.
+   Keep any existing variables. Add this line, using your real form ID:
+
+   NEXT_PUBLIC_FORMSPREE_ID=abcdefgh
+
+   abcdefgh is an example only. Do not include a full URL or password.
+6. For the first test, run npm.cmd run dev or, for production,
+   npm.cmd run build followed by npm.cmd start.
+7. Open http://localhost:3000, fill out the Contact form, click Send message.
+   Verify the message appears in the Formspree Submissions inbox and the
+   receiving email inbox. Check spam/junk if needed.
+8. If the form fails, check the ID, verification, notification and domain
+   settings. When deploying, also set NEXT_PUBLIC_FORMSPREE_ID in your
+   hosting environment and rebuild.
+
+No new dependencies or separate backend are needed. Formspree is the hosted
+form processor: submissions are transmitted to the service and may be stored
+there. Its usage limits and privacy settings apply. The browser has no access
+to your mailbox password. No actual email was sent during the code tests;
+the real inbox test requires your verified Formspree form.

@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1177 111" width="1177" height="111"><defs><pattern id="nl-sea-texture" patternUnits="userSpaceOnUse" width="155" height="23"><path d="M-23 5Q15 1 50 5T111 5T170 4 M-40 15Q-2 11 32 15T97 15T171 15" fill="none" stroke="#dcf2ef" opacity=".52" stroke-width="1.2" /><path d="M-25 10Q6 8 52 10T137 10T174 10" stroke="#387a88" opacity=".25" stroke-width="1.5" fill="none" /></pattern>
+</defs><rect x="0" y="0" width="1177" height="111" fill="url(#nl-sea-texture)" /></svg>
