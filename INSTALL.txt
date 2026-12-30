@@ -1,0 +1,14 @@
+Laxman portfolio | Chat widget update for the existing Next.js App Router project
+This is a patch. Keep the existing project, including src/lib/data.js and the contact form.
+Stop the dev server. Back up or commit your current code. Extract this ZIP and merge src into
+D:\portfolio\laxman-portfolio beside package.json. Replace matching files. Do not delete the existing src folder.
+No new dependencies. Start with npm.cmd run dev in PowerShell. Go to http://localhost:3000
+and open the chat bubble. Try Projects > ByaparHub > What stack did it use?
+Clear resets the conversation. Closing and reopening retains the chat until page refresh.
+The email form and its Formspree environment variable are separate and unchanged.
+For deployment commit the updated src files and push to the connected production branch.
+The two ZIPs are alternatives. Switch from local to backend by applying the backend patch.
+To switch back, apply the local patch and remove the supplied src/app/api/chat/route.js if installed.
+
+Local only. No AI account or server required. Answers use portfolio data and keyword rules.
+To update project facts edit src/lib/data.js. For additional topics edit src/lib/portfolioChat.js.

@@ -1,0 +1,27 @@
+.root{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));right:clamp(12px,2vw,32px);z-index:9000;font:15px/1.45 Arial,sans-serif;color:#242020;letter-spacing:normal;--red:#931729}
+.root button{font:inherit;cursor:pointer;background:none;border:none;color:inherit;padding:8px}
+.root button:disabled{opacity:.55;cursor:default}
+.root :focus-visible{outline:2px solid #c44631;outline-offset:-2px}
+.root .launch{display:grid;place-items:center;background:var(--red);color:white;border-radius:50%;height:58px;width:58px;box-shadow:0 6px 24px #58131a38}
+.panel{display:flex;flex-direction:column;width:min(390px,calc(100vw - 28px));height:min(565px,calc(100dvh - 54px));background:#fffdf9;border:1px solid #e0dad2;border-radius:21px;overflow:hidden;box-shadow:0 16px 64px #27130e30;animation:appear .22s ease-out}
+.panel header,.panel form,.choices{display:flex;align-items:center;gap:8px;padding:14px}
+.panel header{background:#fff;border-bottom:1px solid #eee6dd}
+.panel header b{background:var(--red);color:white;font: bold 19px Georgia;padding:10px;border-radius:50%}
+.panel header div,.panel input{flex:1;min-width:0}
+.panel header button{font-size:13px}
+.panel header button:last-child{font-size:25px;line-height:1}
+.panel small{display:block;font-size:12px;color:#655e58}
+.log{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px;min-height:48px}
+.reply,.user{width:fit-content;max-width:92%;background:#f1ece5;padding:12px 15px;border-radius:16px 16px 16px 3px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:12px}
+.user{margin-left:auto;background:var(--red);color:white;border-radius:16px 16px 3px}
+.reply a{display:block;color:var(--red);text-decoration:underline;margin-top:9px}
+.choices{padding:6px 14px;flex-wrap:wrap;gap:5px}
+.choices button{font-size:13px;border:1px solid #d7c5be;border-radius:22px;padding:6px 10px;color:var(--red)}
+.choices button:hover{background:#f6ebe7}
+.panel form{padding:8px 14px}
+.panel input{background:white;border:1px solid #cec6be;border-radius:10px;font:16px Arial;padding:11px;color:#211}
+.panel form button{background:var(--red);color:white;border-radius:10px;padding:10px 14px}
+.notice{padding:0 14px 12px}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+@media(max-height:480px){.choices,.notice{display:none!important}.panel header{padding:4px 12px}}
