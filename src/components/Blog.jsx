@@ -201,6 +201,13 @@ export function Blog({slug}){
  if(e.key==='Escape'){if(plain)setPlain(false);else contents()}
  if(!plain&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;begin(next(d),d)}
  }}>
+ {!slug && <header className="section-head container" style={{width:"min(90%, 1200px)",paddingTop:"clamp(14px, 2vw, 30px)",marginBottom:0}}>
+   <div className="eyebrow-row">
+     <span className="tick" aria-hidden="true" />
+     <span className="mono" style={{color:"var(--ink-soft)"}}><span className="num">{"// 04"}</span> — Writing</span>
+   </div>
+   <h2 className="section-title">From the blog.</h2>
+ </header>}
  <div className="nbBook" hidden={plain}>
  <div className="nbSurface" ref={surface} onPointerLeave={()=>{if(drag.current&&!drag.current.dir){drag.current=null;delete surface.current.dataset.grab}}} onPointerDown={down} onPointerMove={move} onPointerUp={release} onPointerCancel={release}
  onClickCapture={e=>{if(suppress.current||job.current){e.preventDefault();e.stopPropagation()}}}>
