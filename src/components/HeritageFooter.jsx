@@ -48,10 +48,14 @@ export function HeritageFooter() {
       const height = Math.ceil(bottom.getBoundingClientRect().height);
       root.style.setProperty("--footer-bar-height", `${height}px`);
     };
-    const observer = new ResizeObserver(measure);
+    let resizeFrame;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(measure);
+    });
     observer.observe(bottom);
     measure();
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); cancelAnimationFrame(resizeFrame); };
   }, []);
   return (
     <footer className="heritage-footer illustrated-footer" ref={footer} id="footer">

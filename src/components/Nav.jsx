@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { navLinks } from "@/lib/data";
 
 const links = [{href:"#top",label:"Home"}, ...navLinks.filter(l=>l.href!=="#top"&&l.href!=="#contact"), {href:"#contact",label:"Contact"}];
-export function Nav() {
-  const [active,setActive]=useState("top");
+export function Nav({article=false}) {
+  const [active,setActive]=useState(article?"blog":"top");
   const [open,setOpen]=useState(false);
   useEffect(()=>{
     const sections=links.map(l=>document.getElementById(l.href.slice(1))).filter(Boolean);
@@ -25,11 +25,11 @@ export function Nav() {
   return (
     <nav className="editorial-nav" aria-label="Primary">
       <div className="editorial-nav-inner">
-        <a href="#top" className="editorial-brand" aria-label="Laxman Bhandari, home" onClick={()=>{setActive("top");setOpen(false);}}>
+        <a href={article?"/#top":"#top"} className="editorial-brand" aria-label="Laxman Bhandari, home" onClick={()=>{setActive("top");setOpen(false);}}>
           Laxman <span>Bhandari</span>
         </a>
         <div id="portfolio-nav-links" className="editorial-nav-links" data-open={String(open)}>
-          {links.map(l=><a key={l.href} href={l.href} className={active===l.href.slice(1)?"active":""}
+          {links.map(l=><a key={l.href} href={article?"/"+l.href:l.href} className={active===l.href.slice(1)?"active":""}
             aria-current={active===l.href.slice(1)?"location":undefined}
             onClick={()=>{setActive(l.href.slice(1));setOpen(false);}}>{l.label}</a>)}
         </div>
